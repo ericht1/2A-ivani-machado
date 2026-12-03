@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cardápio da merenda escolar e ordem de atendimento das turmas.">
+  <title>Merenda Escolar | Escola Estadual Ivani Machado Bezerra</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --navy:#12316b;--blue:#1749a5;--blue2:#2563c7;--sky:#eaf2ff;
+  --gold:#f4c95d;--ink:#18243a;--muted:#65738a;--paper:#f5f7fb;
+  --white:#fff;--line:#e1e8f2;--shadow:0 16px 40px rgba(18,49,107,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Nunito',Arial,sans-serif;line-height:1.6}
+a{color:inherit}
+.topo{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:13px max(4vw,22px);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(18,49,107,.05)}
+.marca{display:flex;align-items:center;gap:14px;min-width:0}
+.selo{display:grid;place-items:center;width:76px;height:76px;flex:0 0 76px;overflow:hidden;border-radius:18px;background:#fff;border:1px solid var(--line);padding:4px}
+.selo img{width:100%;height:100%;object-fit:contain}
+.sobretitulo,.etiqueta{margin:0 0 4px;color:var(--blue);font-size:11px;font-weight:900;letter-spacing:1.6px}
+h1{margin:0;color:var(--navy);font-size:clamp(20px,2vw,27px);line-height:1.15}
+h1 span{color:var(--blue2)}
+.subtitulo{margin:4px 0 0;color:var(--muted);font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{padding:9px 12px;border-radius:999px;color:var(--navy);text-decoration:none;font-size:13px;font-weight:800;transition:.2s}
+nav a:hover,nav a:focus-visible{background:var(--sky);color:var(--blue)}
+main{width:min(1180px,91%);margin:0 auto}
+.boas-vindas{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:300px;margin:34px 0 58px;padding:clamp(28px,5vw,58px);border-radius:28px;color:white;background:linear-gradient(115deg,rgba(12,36,83,.97),rgba(31,86,171,.88)),url('imagens/refeitorio-1.webp') center 48%/cover;box-shadow:var(--shadow)}
+.boas-vindas:after{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:5%;top:-155px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 70px rgba(255,255,255,.035)}
+.boas-vindas .etiqueta{color:var(--gold)}
+.boas-vindas h2{max-width:680px;margin:8px 0 12px;font-size:clamp(29px,4.2vw,46px);line-height:1.12}
+.boas-vindas p:not(.etiqueta){max-width:590px;margin:0 0 24px;color:#e4edff}
+.botao{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;background:var(--gold);color:#25385c;text-decoration:none;font-weight:900;box-shadow:0 7px 18px #071b4433;transition:transform .2s,box-shadow .2s}
+.botao:hover{transform:translateY(-2px);box-shadow:0 10px 22px #071b4444}
+.ilustracao{display:flex;align-items:center;gap:8px;padding:20px;font-size:clamp(38px,5vw,68px);filter:drop-shadow(0 8px 8px #071b4444);transform:rotate(-7deg)}
+.ilustracao span:nth-child(2){transform:translateY(-22px)}.ilustracao span:nth-child(3){transform:translateY(14px)}
+.secao{margin:0 0 64px;scroll-margin-top:110px}
+.cabecalho-secao{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.cabecalho-secao h2{margin:0;color:var(--navy);font-size:clamp(25px,3vw,34px);line-height:1.2}
+.descricao{margin:5px 0 0;color:var(--muted)}
+.tag{padding:8px 15px;border-radius:99px;background:var(--sky);color:var(--blue);font-size:12px;font-weight:900;white-space:nowrap}
+.grade-cardapio{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
+.dia{overflow:hidden;background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 7px 22px rgba(18,49,107,.06);transition:transform .2s,box-shadow .2s}
+.dia:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.dia>header{padding:15px 12px;text-align:center;color:white;background:linear-gradient(135deg,var(--navy),var(--blue2))}
+.dia>header h3{margin:0;font-size:15px}.dia>header p{margin:2px 0 0;color:#dce8ff;font-size:12px;font-weight:800}
+.refeicao{display:flex;gap:10px;align-items:flex-start;min-height:89px;padding:13px 11px;border-bottom:1px solid #edf1f7}
+.refeicao:last-child{border-bottom:0}
+.icone{display:grid;flex:0 0 32px;place-items:center;width:32px;height:32px;border-radius:11px;background:var(--sky);font-size:17px}
+.refeicao h4{margin:0 0 3px;color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.55px}
+.refeicao p{margin:0;font-size:12px;line-height:1.42}
+.nota{margin:14px 0 0;color:var(--muted);font-size:12px}
+.legenda{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 13px;color:var(--muted);font-size:12px}
+.legenda-item b{color:var(--blue)}
+.tabela-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 7px 22px rgba(18,49,107,.05)}
+table{width:100%;min-width:1050px;border-collapse:collapse;text-align:center}
+th,td{padding:12px 9px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;background:var(--navy);color:white;font-size:12px;white-space:nowrap}
+tbody th{background:var(--sky);color:var(--navy);font-size:14px}
+tbody td{min-width:58px;font-size:12px;font-weight:800}
+tbody tr:nth-child(even) td{background:#f9fbff}
+td small{display:block;margin-top:3px;color:#9a6b00;font-size:9px;font-weight:900;letter-spacing:.4px}
+.galeria-refeitorio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.foto-refeitorio{position:relative;overflow:hidden;margin:0;min-height:250px;border-radius:19px;background:#dce6f5;box-shadow:0 10px 26px rgba(18,49,107,.10)}
+.foto-refeitorio img{display:block;width:100%;height:100%;min-height:250px;max-height:390px;object-fit:cover;transition:transform .45s}
+.foto-refeitorio:hover img{transform:scale(1.035)}
+.foto-refeitorio figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 17px 14px;color:white;font-size:13px;font-weight:900;background:linear-gradient(transparent,rgba(7,23,53,.78))}
+.aviso{display:flex;gap:17px;align-items:flex-start;margin:0 0 55px;padding:23px;border:1px solid #f0dfaa;border-radius:18px;background:#fff9e8}
+.aviso-icone{font-size:27px}.aviso h2{margin:0 0 3px;color:#65501b;font-size:19px}.aviso p{margin:0;color:#6f654b}
+footer{padding:28px 5%;text-align:center;background:var(--navy);color:#dce8ff;font-size:12px}
+footer p{margin:4px}footer strong{color:white}
+@media(max-width:1050px){.grade-cardapio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.topo{position:static;align-items:flex-start;flex-direction:column;padding:14px 5%}.selo{width:64px;height:64px;flex-basis:64px}nav{gap:4px}nav a{padding:8px 10px}.boas-vindas{min-height:0;margin:22px 0 43px;padding:30px 25px}.ilustracao{font-size:42px}.grade-cardapio{grid-template-columns:repeat(2,minmax(0,1fr))}.galeria-refeitorio{gap:12px}.foto-refeitorio,.foto-refeitorio img{min-height:210px}}
+@media(max-width:520px){main{width:92%}.marca{gap:10px}.sobretitulo{font-size:9px}h1{font-size:21px}.subtitulo{font-size:11px}nav{width:100%;gap:3px}nav a{font-size:12px;padding:7px 8px}.boas-vindas{padding:27px 22px;border-radius:20px}.boas-vindas h2{font-size:30px}.ilustracao{display:none}.cabecalho-secao{align-items:flex-start;flex-direction:column}.grade-cardapio{grid-template-columns:1fr}.dia>header h3{font-size:16px}.refeicao{min-height:72px}.galeria-refeitorio{grid-template-columns:1fr}.foto-refeitorio,.foto-refeitorio img{min-height:230px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <div class="selo"><img src="imagens/logo-imb.webp" alt="Símbolo da Escola Estadual Ivani Machado Bezerra"></div>
+      <div>
+        <p class="sobretitulo">INFORMAÇÃO ESCOLAR</p>
+        <h1>Merenda <span>Escolar</span></h1>
+        <p class="subtitulo">Escola Estadual Ivani Machado Bezerra · São Gonçalo do Amarante/RN</p>
+      </div>
+    </div>
+    <nav aria-label="Navegação principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#refeitorio">Refeitório</a>
+      <a href="#ordem">Ordem das turmas</a>
+      <a href="#informacoes">Informações</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="boas-vindas">
+      <div>
+        <p class="etiqueta">ALIMENTAÇÃO ESCOLAR</p>
+        <h2>Uma alimentação saudável faz parte do aprendizado.</h2>
+        <p>Consulte as refeições previstas para a semana e confira quando cada turma será atendida.</p>
+        <a class="botao" href="#cardapio">Ver cardápio da semana <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ilustracao" aria-hidden="true">
+        <span>🥣</span><span>🍌</span><span>🥕</span>
+      </div>
+    </section>
+
+    <section id="cardapio" class="secao">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="etiqueta">23 A 27 DE NOVEMBRO</p>
+          <h2>Cardápio da semana</h2>
+          <p class="descricao">Refeições conforme o quadro de alimentação enviado pela escola.</p>
+        </div>
+        <span class="tag">Novembro</span>
+      </div>
+
+      <div class="grade-cardapio">
+        <article class="dia">
+          <header><h3>Segunda-feira</h3><p>23/11</p></header>
+          <div class="refeicao"><span class="icone">🥣</span><div><h4>Lanche</h4><p>Papa de aveia</p></div></div>
+          <div class="refeicao"><span class="icone">🍛</span><div><h4>Almoço</h4><p>Feijoada, arroz refogado, farofa e suco</p></div></div>
+          <div class="refeicao"><span class="icone">☕</span><div><h4>Lanche</h4><p>Café com leite e biscoitos</p></div></div>
+          <div class="refeicao"><span class="icone">🌙</span><div><h4>Noturno</h4><p>Café com leite e biscoitos</p></div></div>
+        </article>
+
+        <article class="dia">
+          <header><h3>Terça-feira</h3><p>24/11</p></header>
+          <div class="refeicao"><span class="icone">🥚</span><div><h4>Lanche</h4><p>Cuscuz com ovos e suco</p></div></div>
+          <div class="refeicao"><span class="icone">🍲</span><div><h4>Almoço</h4><p>Creme de frango, arroz, macaxeira e suco</p></div></div>
+          <div class="refeicao"><span class="icone">🥤</span><div><h4>Lanche</h4><p>Suco com biscoitos</p></div></div>
+          <div class="refeicao"><span class="icone">🥚</span><div><h4>Noturno</h4><p>Cuscuz com ovos e suco</p></div></div>
+        </article>
+
+        <article class="dia">
+          <header><h3>Quarta-feira</h3><p>25/11</p></header>
+          <div class="refeicao"><span class="icone">🥤</span><div><h4>Lanche</h4><p>Suco com biscoitos</p></div></div>
+          <div class="refeicao"><span class="icone">🍖</span><div><h4>Almoço</h4><p>Carne guisada com arroz, feijão e suco ou fruta</p></div></div>
+          <div class="refeicao"><span class="icone">🍜</span><div><h4>Lanche</h4><p>Sopa de carne com legumes</p></div></div>
+          <div class="refeicao"><span class="icone">🍜</span><div><h4>Noturno</h4><p>Sopa de carne com legumes</p></div></div>
+        </article>
+
+        <article class="dia">
+          <header><h3>Quinta-feira</h3><p>26/11</p></header>
+          <div class="refeicao"><span class="icone">🍉</span><div><h4>Lanche</h4><p>Frutas</p></div></div>
+          <div class="refeicao"><span class="icone">🍚</span><div><h4>Almoço</h4><p>Baião de dois e suco</p></div></div>
+          <div class="refeicao"><span class="icone">🥚</span><div><h4>Lanche</h4><p>Cuscuz com ovos e suco</p></div></div>
+          <div class="refeicao"><span class="icone">🍉</span><div><h4>Noturno</h4><p>Frutas</p></div></div>
+        </article>
+
+        <article class="dia">
+          <header><h3>Sexta-feira</h3><p>27/11</p></header>
+          <div class="refeicao"><span class="icone">🍞</span><div><h4>Lanche</h4><p>Pão com ovos e café com leite</p></div></div>
+          <div class="refeicao"><span class="icone">🍝</span><div><h4>Almoço</h4><p>Risoto de carne e macaxeira com suco ou fruta</p></div></div>
+          <div class="refeicao"><span class="icone">🥤</span><div><h4>Lanche</h4><p>Suco com biscoitos</p></div></div>
+          <div class="refeicao"><span class="icone">🥤</span><div><h4>Noturno</h4><p>Suco com biscoitos</p></div></div>
+        </article>
+      </div>
+      <p class="nota">Observação: o quadro fornecido apresenta o cardápio de 23 a 27/11. Consulte a escola para confirmar alterações ou o cardápio de outras datas.</p>
+    </section>
+
+    <section id="ordem" class="secao">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="etiqueta">ORGANIZAÇÃO DO ATENDIMENTO</p>
+          <h2>Ordem das turmas</h2>
+          <p class="descricao">Sequência de atendimento por dia, conforme a tabela de novembro.</p>
+        </div>
+        <span class="tag">1º ao 3º ano</span>
+      </div>
+      <div class="legenda"><span class="legenda-item"><b>1º, 2º...</b> Ordem de atendimento</span><span class="legenda-item"><b>REDES</b> Identificação indicada no quadro original</span></div>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr><th>Ordem</th><th>05/11</th><th>06/11</th><th>09/11</th><th>10/11</th><th>11/11</th><th>12/11</th><th>13/11</th><th>16/11</th><th>17/11</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>1º</th><td>1A</td><td>1B</td><td>1A <small>REDES</small></td><td>2A</td><td>2A <small>REDES</small></td><td>2B <small>REDES</small></td><td>3A</td><td>3B</td><td>3C</td></tr>
+            <tr><th>2º</th><td>1B</td><td>1A <small>REDES</small></td><td>2A</td><td>2A <small>REDES</small></td><td>2B <small>REDES</small></td><td>3A</td><td>3B</td><td>3C</td><td>1A</td></tr>
+            <tr><th>3º</th><td>1A <small>REDES</small></td><td>2A</td><td>2A <small>REDES</small></td><td>2B</td><td>3A</td><td>3B</td><td>3C</td><td>1A</td><td>1B</td></tr>
+            <tr><th>4º</th><td>2A</td><td>2A <small>REDES</small></td><td>2B <small>REDES</small></td><td>3A</td><td>3B</td><td>3C</td><td>1A</td><td>1B</td><td>1A <small>REDES</small></td></tr>
+            <tr><th>5º</th><td>2A <small>REDES</small></td><td>2B <small>REDES</small></td><td>3A</td><td>3B</td><td>3C</td><td>1A</td><td>1B</td><td>1A <small>REDES</small></td><td>2A</td></tr>
+            <tr><th>6º</th><td>2B <small>REDES</small></td><td>3A</td><td>3B</td><td>3C</td><td>1A</td><td>1B</td><td>1A <small>REDES</small></td><td>2A</td><td>2A <small>REDES</small></td></tr>
+            <tr><th>7º</th><td>3A</td><td>3B</td><td>3C</td><td>1A</td><td>1B</td><td>1A <small>REDES</small></td><td>2A</td><td>2A <small>REDES</small></td><td>2B <small>REDES</small></td></tr>
+            <tr><th>8º</th><td>3B</td><td>3C</td><td>1A</td><td>1B</td><td>1A <small>REDES</small></td><td>2A</td><td>2A <small>REDES</small></td><td>2B <small>REDES</small></td><td>3A</td></tr>
+            <tr><th>9º</th><td>3C</td><td>1A</td><td>1B</td><td>1A <small>REDES</small></td><td>2A</td><td>2A <small>REDES</small></td><td>2B <small>REDES</small></td><td>3A</td><td>3B</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">A tabela da imagem apresenta nove colunas de turmas, alinhadas aos dias 05, 06, 09, 10, 11, 12, 13, 16 e 17/11. Outras datas também aparecem no documento, mas não há uma sequência de turmas claramente alinhada a elas na imagem; por isso, não foram preenchidas para evitar informações incorretas.</p>
+    </section>
+
+
+    <section id="refeitorio" class="secao">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="etiqueta">ESPAÇO ESCOLAR</p>
+          <h2>Conheça nosso refeitório</h2>
+          <p class="descricao">Um espaço de convivência destinado às refeições dos estudantes.</p>
+        </div>
+        <span class="tag">Galeria de fotos</span>
+      </div>
+      <div class="galeria-refeitorio">
+        <figure class="foto-refeitorio">
+          <img src="imagens/refeitorio-1.webp" alt="Visão ampla do refeitório com mesas e cadeiras azuis">
+          <figcaption>Visão geral do refeitório</figcaption>
+        </figure>
+        <figure class="foto-refeitorio">
+          <img src="imagens/refeitorio-2.webp" alt="Mesas e cadeiras azuis organizadas no refeitório">
+          <figcaption>Organização das mesas e cadeiras</figcaption>
+        </figure>
+        <figure class="foto-refeitorio">
+          <img src="imagens/refeitorio-3.webp" alt="Vista superior da disposição das mesas no refeitório">
+          <figcaption>Disposição dos espaços para refeições</figcaption>
+        </figure>
+        <figure class="foto-refeitorio">
+          <img src="imagens/refeitorio-4.webp" alt="Outra perspectiva das mesas e cadeiras do refeitório">
+          <figcaption>Outro ângulo do ambiente</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="informacoes" class="aviso">
+      <div class="aviso-icone">ℹ️</div>
+      <div><h2>Fique atento!</h2><p>O cardápio e a ordem de atendimento podem sofrer alterações. Em caso de dúvida, procure a coordenação ou a equipe responsável pela alimentação escolar.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Merenda Escolar · IMB</strong> · Escola Estadual Ivani Machado Bezerra.</p>
+    <p>Alimentação escolar, acolhimento e cuidado com nossos estudantes.</p>
+  </footer>
+</body>
+</html>
